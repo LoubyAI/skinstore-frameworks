@@ -1,5 +1,7 @@
 # Skins Storefront in Angular, Vue, and React
 
+[Open the live Skins Frameworks website](https://loubyai.github.io/skinstore-frameworks-site/)
+
 This project compares three ways to build the same Skins skincare storefront. Each version has product search, product details, favorites, and a shopping bag. The versions share the storefront CSS and product images, so you can focus on how each one renders the page and handles interactions.
 
 [Open the original Skins desktop design in Figma](https://www.figma.com/design/NMW41IDa9X5FAsLPRxMyoq/Projects?node-id=1-5)
