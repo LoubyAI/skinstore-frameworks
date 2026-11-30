@@ -1,0 +1,111 @@
+<header id="home">
+  <div class="promo">
+    <p><img [src]="asset('truck.png')" alt="">Free shipping on orders over £100</p>
+    <p><img [src]="asset('gift.png')" alt="">Get 10% off your first order · Code WELCOME10</p>
+  </div>
+  <div class="site-header">
+    <a class="brand" href="#home">Skins</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <button type="button" class="text-button" (click)="openInfo('About')">About</button>
+      <button type="button" class="text-button" (click)="openInfo('Contact')">Contact</button>
+    </nav>
+    <div class="header-tools">
+      <form class="search-form" role="search" (submit)="goToCatalog($event)">
+        <label class="sr-only" for="search">Search products</label>
+        <input class="search-input" id="search" type="search" placeholder="Search" [value]="query()" (input)="search($event)">
+        <button class="icon-button" type="submit" aria-label="Search products"><img [src]="asset('search.svg')" alt=""></button>
+      </form>
+      <button class="icon-button" type="button" aria-label="Favorites" (click)="openView({ kind: 'favorites' })"><img [src]="asset('heart.svg')" alt=""></button>
+      <button class="icon-button" type="button" [attr.aria-label]="'Shopping bag, ' + count() + ' items'" (click)="openView({ kind: 'bag' })">
+        <img [src]="asset('bag.svg')" alt="">
+        @if (count() > 0) {
+          <span class="bag-count" aria-hidden="true">{{ count() }}</span>
+        }
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Skins skincare">
+    <h1 class="sr-only">Skins skincare</h1>
+    <img [src]="asset('hero.png')" alt="Skins skincare products and pink flowers beside a woman" fetchpriority="high">
+  </section>
+  <section class="catalog" id="shop" #catalog aria-label="Shop skincare">
+    <p class="sr-only" role="status">{{ query() && results().length + ' products found' }}</p>
+    <div class="catalog-grid">
+      @for (product of results(); track product.id) {
+        <button class="product-card" type="button" (click)="openProduct(product)">
+          <img [src]="asset(product.id + '.png')" alt="">
+          <span>{{ product.category }}</span>
+        </button>
+      }
+    </div>
+    @if (results().length === 0) {
+      <p class="empty">No products match your search.</p>
+    }
+  </section>
+  <section class="bestseller" aria-labelledby="bestseller-title">
+    <img [src]="asset('serum.png')" alt="Hydrating Serum in a pink dropper bottle">
+    <div class="bestseller-copy">
+      <h2 id="bestseller-title">Our bestseller</h2>
+      <p>{{ featured.name }}</p>
+      <p>{{ featured.description }}</p>
+      <button type="button" class="pill" (click)="openProduct(featured)">Shop now</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <div class="socials">
+      @for (social of socials; track social.label) {
+        <button class="icon-button" type="button" [attr.aria-label]="social.label" (click)="openInfo(social.label)"><img [src]="asset(social.file)" alt=""></button>
+      }
+    </div>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      @for (title of footerLinks; track title) {
+        <button type="button" class="text-button" (click)="openInfo(title)">{{ title }}</button>
+      }
+    </nav>
+  </div>
+  <div><p>Skins<br>© Copyright 2026</p><a class="project-link" href="../index.html">Project overview</a></div>
+</footer>
+
+<dialog class="store-dialog" #dialog aria-labelledby="dialog-title" (close)="view.set(null)">
+  <form method="dialog">
+    <button type="submit" class="icon-button dialog-close" aria-label="Close" autofocus>×</button>
+  </form>
+  <h2 id="dialog-title">{{ viewTitle(view()) }}</h2>
+  @if (view(); as current) {
+    @if (current.kind === 'product') {
+      <img class="dialog-photo" [src]="asset(current.product.id + '.png')" alt="">
+      <p>{{ current.product.description }}</p>
+      <div class="dialog-actions">
+        <button type="button" class="pill" (click)="addProduct(current.product)">Add to bag</button>
+        <button type="button" class="pill" [attr.aria-pressed]="saved().favorites.includes(current.product.id)" (click)="favoriteProduct(current.product)">Favorite</button>
+      </div>
+      <p class="dialog-status" role="status">{{ notice() }}</p>
+    } @else if (current.kind === 'info') {
+      <p>{{ current.message }}</p>
+    } @else {
+      @if (items().length) {
+        <ul class="collection">
+          @for (product of items(); track product.id) {
+            <li>
+              <button type="button" class="text-button" (click)="openProduct(product)">{{ product.name }}</button>
+              @if (collection() === 'bag') {
+                <span>Quantity {{ saved().bag[product.id] }}</span>
+              }
+              <button type="button" class="text-button" [attr.aria-label]="'Remove ' + product.name" (click)="removeProduct(product)">Remove</button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>{{ collection() === 'bag' ? 'Your shopping bag is empty.' : 'Save a product to see it here.' }}</p>
+      }
+    }
+  }
+</dialog>

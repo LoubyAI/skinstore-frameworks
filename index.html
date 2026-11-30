@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare Angular, Vue, and React using three implementations of the Skins storefront.">
+    <title>Skins Storefront | Angular, Vue, and React</title>
+    <link rel="stylesheet" href="./landing.css">
+    <script src="./assets/button-demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#project-pages">Skip to the framework comparison</a>
+
+    <header class="site-header page-width">
+      <a class="wordmark" href="./index.html" aria-label="Skins project home">Skins</a>
+      <nav aria-label="Project navigation">
+        <a href="#about-project">About the project</a>
+        <a href="#compare">Comparison</a>
+      </nav>
+    </header>
+
+    <main class="page-width">
+      <section class="hero" aria-labelledby="project-title">
+        <div class="hero-intro">
+          <div class="hero-copy">
+            <h1 id="project-title">Skins Storefront</h1>
+            <p>One Figma design, built with Angular, Vue, and React.</p>
+            <p>I used Codex to help build and compare three versions of the same skincare storefront.</p>
+          </div>
+          <img src="./assets/hero.png" width="1914" height="822" alt="Skins skincare products and pink flowers beside a woman" fetchpriority="high">
+        </div>
+      </section>
+
+      <section class="project-overview" aria-labelledby="about-project">
+        <h2 id="about-project" tabindex="-1">About the project</h2>
+        <div class="overview-layout">
+          <div class="overview-copy">
+            <p>Skins is a skincare storefront. You can browse and search for products, open product details, save favorites, and manage a shopping bag.</p>
+            <p>All three versions share the design, products, and CSS. Angular uses TypeScript in this project, and Vue and React use JavaScript. Try searching for a cream or clicking “Shop now” in each version.</p>
+          </div>
+          <article class="prototype-card">
+            <h3>Figma design</h3>
+            <p>The desktop design includes the Skins header, hero image, catalog, and bestseller. Each storefront starts from that same design.</p>
+            <a class="page-link" href="https://www.figma.com/design/NMW41IDa9X5FAsLPRxMyoq/Projects?node-id=1-5" target="_blank" rel="noopener noreferrer">Open the storefront design in Figma</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="compare" class="project-pages" aria-labelledby="project-pages">
+        <h2 id="project-pages" tabindex="-1">Comparison</h2>
+
+        <div class="comparison">
+          <p>Compare how Angular, Vue, React, and plain JavaScript build and update a page.</p>
+          <div class="page-list">
+            <article class="page-card">
+              <h3>Angular</h3>
+              <dl>
+                <div><dt>Pros</dt><dd>Angular provides conventions and built-in tools for tasks like routing and forms. TypeScript helps catch mistakes during development.</dd></div>
+                <div><dt>Cons</dt><dd>Its setup and conventions take longer to learn for a small page.</dd></div>
+                <div><dt>Good for</dt><dd>Larger dashboards or business apps with several developers and many features.</dd></div>
+              </dl>
+              <p>The TypeScript component defines signals such as <code>query</code> and <code>saved</code>. The HTML template reads them and uses <code>@for</code> to render the catalog.</p>
+              <a class="page-link" href="./angular/index.html" target="_blank" rel="noopener noreferrer">Open Angular storefront</a>
+            </article>
+
+            <article class="page-card">
+              <h3>Vue</h3>
+              <dl>
+                <div><dt>Pros</dt><dd>The template stays close to HTML, and Vue’s reactivity keeps the page in sync with changes to the search and bag.</dd></div>
+                <div><dt>Cons</dt><dd>You need to learn directives such as <code>v-for</code> and decide how features share state as an app grows.</dd></div>
+                <div><dt>Good for</dt><dd>Interactive websites, small teams, and adding features to an existing site a little at a time.</dd></div>
+              </dl>
+              <p>The <code>.vue</code> file holds the template and script. <code>v-model</code> updates the search value, and <code>v-for</code> renders the matching products.</p>
+              <a class="page-link" href="./vue/index.html" target="_blank" rel="noopener noreferrer">Open Vue storefront</a>
+            </article>
+
+            <article class="page-card">
+              <h3>React</h3>
+              <dl>
+                <div><dt>Pros</dt><dd>Components can be reused and composed, with lots of choices for tools and libraries.</dd></div>
+                <div><dt>Cons</dt><dd>Teams need to make more decisions about routing and data loading when a project grows.</dd></div>
+                <div><dt>Good for</dt><dd>Interactive apps and products where a team wants to choose its own libraries and structure.</dd></div>
+              </dl>
+              <p>The JavaScript component returns JSX. <code>useState</code> keeps track of the search, dialog, and bag, and <code>map()</code> renders the catalog.</p>
+              <a class="page-link" href="./react/index.html" target="_blank" rel="noopener noreferrer">Open React storefront</a>
+            </article>
+
+            <article class="page-card">
+              <h3>Vanilla JavaScript</h3>
+              <dl>
+                <div><dt>Pros</dt><dd>You can add a small feature using the browser's built-in tools, with no framework or library to install.</dd></div>
+                <div><dt>Cons</dt><dd>You write the code that keeps the page in sync with its data. That takes more effort when several parts of the page need to update together.</dd></div>
+                <div><dt>Good for</dt><dd>A small site with a few interactions, such as a search filter on a product list.</dd></div>
+              </dl>
+              <p>Plain HTML defines the page. JavaScript listens for events and updates the HTML elements directly.</p>
+              <a class="page-link" href="#shop-now-comparison">See the Shop now button comparison</a>
+            </article>
+          </div>
+
+          <div id="shop-now-comparison" class="code-comparison">
+            <h3>Writing a Button Four Ways</h3>
+            <dl>
+              <div>
+                <dt>Vanilla JavaScript</dt>
+                <dd>
+                  <pre><code>&lt;button type="button"
+  class="pill" id="shop-now"&gt;
+  Shop now
+&lt;/button&gt;</code></pre>
+                  <pre><code>const button =
+  document.getElementById("shop-now");
+
+button.addEventListener("click", () =&gt; {
+  openProduct(featured);
+});</code></pre>
+                  <p>JavaScript finds the button by its <code>id</code>. The browser's <code>addEventListener</code> runs <code>openProduct(featured)</code> when you click it.</p>
+                </dd>
+              </div>
+              <div>
+                <dt>Angular</dt>
+                <dd>
+                  <pre><code>&lt;button type="button" class="pill"
+  (click)="openProduct(featured)"&gt;
+  Shop now
+&lt;/button&gt;</code></pre>
+                  <p><code>(click)</code> calls the method in the TypeScript component.</p>
+                </dd>
+              </div>
+              <div>
+                <dt>Vue</dt>
+                <dd>
+                  <pre><code>&lt;button type="button" class="pill"
+  @click="openProduct(featured)"&gt;
+  Shop now
+&lt;/button&gt;</code></pre>
+                  <p><code>@click</code> calls the function from the component’s script.</p>
+                </dd>
+              </div>
+              <div>
+                <dt>React</dt>
+                <dd>
+                  <pre><code>&lt;button type="button" className="pill"
+  onClick={() =&gt; openProduct(featured)}&gt;
+  Shop now
+&lt;/button&gt;</code></pre>
+                  <p><code>onClick</code> receives a JavaScript function. <code>className</code> attaches the CSS class in JSX.</p>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <section class="learning-panel" id="button-demo" aria-labelledby="button-demo-title" hidden>
+            <h3 id="button-demo-title">What Happens When You Click “Shop Now”?</h3>
+            <p>Choose an approach and click <strong>Shop now</strong>. Use <strong>Next step</strong> to follow the code and see when the sample dialog opens.</p>
+
+            <div class="button-demo-controls">
+              <label for="button-demo-approach">Approach</label>
+              <select id="button-demo-approach">
+                <option value="vanilla">Vanilla JavaScript</option>
+                <option value="angular">Angular</option>
+                <option value="vue">Vue</option>
+                <option value="react">React</option>
+              </select>
+              <button type="button" class="demo-button" id="shop-now">Shop now</button>
+            </div>
+
+            <ol class="button-demo-steps" hidden>
+              <li hidden>
+                <h4 tabindex="-1">Handle the click</h4>
+                <p></p>
+                <pre><code></code></pre>
+              </li>
+              <li hidden>
+                <h4 tabindex="-1">Select the product</h4>
+                <p></p>
+                <pre><code></code></pre>
+              </li>
+              <li hidden>
+                <h4 tabindex="-1">Open the dialog</h4>
+                <p></p>
+                <pre><code></code></pre>
+              </li>
+            </ol>
+            <button type="button" class="demo-button" id="button-demo-next" hidden>Next step</button>
+
+            <dialog class="button-demo-dialog" id="button-demo-dialog" aria-labelledby="button-demo-product">
+              <img src="./assets/serum.png" alt="" loading="lazy">
+              <h4 id="button-demo-product"></h4>
+              <p>Soft, glowing and hydrated skin.</p>
+              <form method="dialog">
+                <button type="submit" class="demo-button" autofocus>Close</button>
+              </form>
+            </dialog>
+          </section>
+
+          <div class="learning-panel framework-choice" aria-labelledby="framework-choice">
+            <h3 id="framework-choice">Which would I choose for Skins?</h3>
+            <p>For this small storefront, I?d choose <strong>Vue</strong>. The template stays close to HTML, and <code>v-model</code> connects the search box to state with one directive. I can keep the markup and its logic in the same file.</p>
+            <p>I?d choose <strong>React</strong> if my team already knows JSX and has React components we can reuse. I?d choose <strong>Angular</strong> for a larger TypeScript app where the team needs shared conventions and built-in routing and forms. The right choice depends on what the project needs and what the team can maintain.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-width">
+      <span class="wordmark">Skins</span>
+      <nav aria-label="Framework documentation">
+        <a href="https://angular.dev/guide/components" target="_blank" rel="noopener noreferrer">Angular docs</a>
+        <a href="https://vuejs.org/guide/introduction.html" target="_blank" rel="noopener noreferrer">Vue docs</a>
+        <a href="https://react.dev/learn" target="_blank" rel="noopener noreferrer">React docs</a>
+      </nav>
+    </footer>
+  </body>
+</html>
